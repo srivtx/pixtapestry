@@ -1,12 +1,12 @@
 /* Shared utilities across PixTapestry pages: theme, live loom probe, accessible lightbox */
 window.PixShared = (() => {
-  const FALLBACK_MODAL = "https://crypticcc101--pixtapestry-api-pixtapestryengine-web.us-east.modal.run";
-  const USE_PROXY =
-    location.hostname !== "localhost" &&
-    location.hostname !== "127.0.0.1" &&
-    location.protocol !== "file:";
+  const MODAL_ENDPOINT =
+    window.PIXTAPESTRY_API_BASE ||
+    "https://crypticcc101--pixtapestry-api-pixtapestryengine-web.us-east.modal.run";
 
-  const apiUrl = (path) => (USE_PROXY ? `/api${path}` : `${FALLBACK_MODAL}${path}`);
+  // Call the CORS-enabled Modal GPU API directly so cold starts and 1024px PNGs
+  // never hit Vercel Hobby's serverless timeout or 4.5 MB payload limit.
+  const apiUrl = (path) => `${MODAL_ENDPOINT}${path}`;
 
   // Theme toggle
   const themeBtn = document.getElementById("theme-toggle");

@@ -265,8 +265,17 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || data.error || "Loom returned an error");
+    const raw = await res.text();
+    let data;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(`Unexpected response from loom (HTTP ${res.status})`);
+    }
+    if (!res.ok) throw new Error(data.detail || data.error || `Loom returned HTTP ${res.status}`);
+    if (!data || typeof data.image_base64 !== "string" || !data.image_base64.startsWith("data:image/")) {
+      throw new Error("Loom returned an incomplete image payload");
+    }
     return data;
   }
 

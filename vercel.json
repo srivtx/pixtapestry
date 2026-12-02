@@ -1,16 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/generate.js": {
-      "maxDuration": 60
-    },
-    "api/health.js": {
-      "maxDuration": 60
-    },
-    "api/models.js": {
-      "maxDuration": 30
-    }
-  },
   "headers": [
     {
       "source": "/gallery/(.*)",
