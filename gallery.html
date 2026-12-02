@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    try {
+      const t = localStorage.getItem("pixtapestry-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Archive · PixTapestry</title>
+  <meta name="description" content="Explore our curated exhibition of pixel-art tapestries — creatures, botanicals, skies, and woven patterns.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%231f5f72'/><rect x='2' y='1' width='2' height='1' fill='%23d84a24'/><rect x='1' y='2' width='3' height='2' fill='%23d84a24'/><rect x='2' y='2' width='1' height='1' fill='%23faf7f0'/><rect x='4' y='3' width='2' height='2' fill='%23ee653d'/><rect x='5' y='5' width='2' height='1' fill='%23faf7f0'/><rect x='1' y='6' width='2' height='1' fill='%233c7e4a'/><rect x='6' y='1' width='1' height='2' fill='%233c7e4a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-in">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span class="brand-title">PixTapestry</span>
+        <span class="brand-tag">Atelier</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="gallery.html" aria-current="page">Archive</a>
+        <a href="craft.html">Craft</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="loom-status" class="status-chip" data-state="idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="loom-status-text">Checking loom</span>
+        </span>
+        <button type="button" id="theme-toggle" class="btn-sm">Ink</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-banner">
+      <p class="kicker">Tapestry Exhibition</p>
+      <h1>Pieces off the <em>loom.</em></h1>
+      <p>Every square below was woven directly by our first Tapestry Loom. Click any piece to inspect the full-resolution stitches, or hit Remix to spin your own variation in the Studio.</p>
+    </section>
+
+    <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter tapestries by theme">
+      <button type="button" class="pill-btn" data-cat="all" aria-pressed="true">All Pieces</button>
+      <button type="button" class="pill-btn" data-cat="creatures" aria-pressed="false">Creatures</button>
+      <button type="button" class="pill-btn" data-cat="botanicals" aria-pressed="false">Botanicals</button>
+      <button type="button" class="pill-btn" data-cat="scenes" aria-pressed="false">Sky &amp; Places</button>
+      <button type="button" class="pill-btn" data-cat="patterns" aria-pressed="false">Woven Patterns</button>
+    </div>
+
+    <section class="archive-grid" id="archive-grid" aria-label="Curated tapestry archive"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>PixTapestry · crafted by SVX</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="craft.html">Craft</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lb-head">
+      <span id="lightbox-title">Tapestry</span>
+      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+    </div>
+    <img id="lightbox-img" class="lb-img" src="" alt="">
+  </dialog>
+
+  <script src="shared.js" defer></script>
+  <script src="gallery.js" defer></script>
+</body>
+</html>

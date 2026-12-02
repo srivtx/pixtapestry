@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    try {
+      const t = localStorage.getItem("pixtapestry-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Craft · PixTapestry</title>
+  <meta name="description" content="Why PixTapestry builds small, taste-driven generative looms instead of giant generic image generators.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%231f5f72'/><rect x='2' y='1' width='2' height='1' fill='%23d84a24'/><rect x='1' y='2' width='3' height='2' fill='%23d84a24'/><rect x='2' y='2' width='1' height='1' fill='%23faf7f0'/><rect x='4' y='3' width='2' height='2' fill='%23ee653d'/><rect x='5' y='5' width='2' height='1' fill='%23faf7f0'/><rect x='1' y='6' width='2' height='1' fill='%233c7e4a'/><rect x='6' y='1' width='1' height='2' fill='%233c7e4a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-in">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span class="brand-title">PixTapestry</span>
+        <span class="brand-tag">Atelier</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="gallery.html">Archive</a>
+        <a href="craft.html" aria-current="page">Craft</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="loom-status" class="status-chip" data-state="idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="loom-status-text">Checking loom</span>
+        </span>
+        <button type="button" id="theme-toggle" class="btn-sm">Ink</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-banner">
+      <p class="kicker">Our Philosophy</p>
+      <h1>Small looms with a <em>distinct</em> hand.</h1>
+      <p>Most image tools try to imitate everything at once and end up feeling plastic. PixTapestry goes the opposite direction: tiny, curated models dedicated to a single tactile world.</p>
+    </section>
+
+    <section class="story-grid">
+      <div class="story-prose">
+        <h2>Taste comes before scale.</h2>
+        <p>
+          Every loom begins as a hand-curated visual collection — the colors, margins, borders, and cozy charm that caught our eye in the first place. Instead of scraping the whole internet, we keep only crisp, cohesive pieces that share a genuine craft language.
+        </p>
+        <p>
+          Because each style adapter stays remarkably light, our studio can hold many distinct looms side by side and switch between them on the fly — without spinning up heavy infrastructure when nobody is weaving.
+        </p>
+        <div style="margin-top:20px">
+          <a class="btn btn-primary" href="studio.html">Try the Loom →</a>
+        </div>
+      </div>
+
+      <div class="quilt-card">
+        <div class="square-media">
+          <img src="gallery/hero_04.webp" data-full="results/hero_04_1024.png" data-caption="Pink Sunset Wave" alt="Pink sunset pixel wave tapestry" width="768" height="768">
+        </div>
+        <figcaption><span>Pink Sunset Wave</span><span>Woven by Tapestry Loom</span></figcaption>
+      </div>
+    </section>
+
+    <section style="margin-bottom:56px">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Sketchbook</p>
+          <h2 class="sec-h2">How we got to a <em>crisp</em> stitch.</h2>
+          <p class="sec-copy">We tested building a tiny pixel generator from total scratch before pairing our curated aesthetic with a stronger visual foundation. Seeing both side by side tells the whole story.</p>
+        </div>
+      </div>
+
+      <div class="compare-pair">
+        <article class="compare-card">
+          <div class="square-media">
+            <img src="gallery/pixelflow_10m_samples.webp" data-full="results/pixelflow_10m_samples.png" data-caption="Early From-Scratch Sketch" alt="Painterly early sketch samples trained from scratch" loading="lazy" width="768" height="768">
+          </div>
+          <h3>Early Freehand Sketch</h3>
+          <p>Our first lightweight experiment trained purely from scratch. It quickly picked up warm color palettes and gingham framing, though shapes stayed impressionist and soft.</p>
+        </article>
+
+        <article class="compare-card">
+          <div class="square-media">
+            <img src="gallery/sdxl_showcase_grid.webp" data-full="results/sdxl_showcase_grid.png" data-caption="Final Tapestry Loom" alt="Sixteen crisp pixel-art tapestries from our final loom" loading="lazy" width="1280" height="1280">
+          </div>
+          <h3>Tapestry Loom</h3>
+          <p>Combining deep visual understanding with our tiny specialized tapestry adapter snapped every motif into place — clean silhouettes, charming details, and authentic woven texture.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Next on the Loom</p>
+          <h2 class="sec-h2">More tactile worlds <em>coming soon.</em></h2>
+          <p class="sec-copy">Our studio is built so new style packs plug straight into the Studio switcher the moment they are ready.</p>
+        </div>
+      </div>
+
+      <div class="upcoming-grid">
+        <article class="upcoming-card">
+          <span class="upcoming-badge">In Curation</span>
+          <h3>Voxel Cottages</h3>
+          <p>Cozy isometric dioramas, miniature garden workshops, and warm sunlit interiors built brick by brick.</p>
+        </article>
+        <article class="upcoming-card">
+          <span class="upcoming-badge">Planned</span>
+          <h3>Botanical Woodblock</h3>
+          <p>Crisp two-tone ink block prints of wildflowers, ferns, beetles, and moonlit coastal pines on textured paper.</p>
+        </article>
+        <article class="upcoming-card">
+          <span class="upcoming-badge">Planned</span>
+          <h3>Retro Pocket Sprites</h3>
+          <p>Charming handheld-era icons, tiny potion bottles, bakeries, and storybook items on clean backgrounds.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>PixTapestry · crafted by SVX</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Studio</a>
+        <a href="gallery.html">Archive</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lb-head">
+      <span id="lightbox-title">Tapestry</span>
+      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+    </div>
+    <img id="lightbox-img" class="lb-img" src="" alt="">
+  </dialog>
+
+  <script src="shared.js" defer></script>
+</body>
+</html>

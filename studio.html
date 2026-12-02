@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    try {
+      const t = localStorage.getItem("pixtapestry-theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Studio · PixTapestry</title>
+  <meta name="description" content="Weave custom pixel-art tapestries live, inspect stitch charts and color palettes, and compare styles side by side.">
+  <meta name="theme-color" content="#f3efe6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%231f5f72'/><rect x='2' y='1' width='2' height='1' fill='%23d84a24'/><rect x='1' y='2' width='3' height='2' fill='%23d84a24'/><rect x='2' y='2' width='1' height='1' fill='%23faf7f0'/><rect x='4' y='3' width='2' height='2' fill='%23ee653d'/><rect x='5' y='5' width='2' height='1' fill='%23faf7f0'/><rect x='1' y='6' width='2' height='1' fill='%233c7e4a'/><rect x='6' y='1' width='1' height='2' fill='%233c7e4a'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-in">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span class="brand-title">PixTapestry</span>
+        <span class="brand-tag">Atelier</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="studio.html" aria-current="page">Studio</a>
+        <a href="gallery.html">Archive</a>
+        <a href="craft.html">Craft</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="loom-status" class="status-chip" data-state="idle">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="loom-status-text">Checking loom</span>
+        </span>
+        <button type="button" id="theme-toggle" class="btn-sm">Ink</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-banner">
+      <p class="kicker">Live Studio</p>
+      <h1>Weave a new <em>tapestry.</em></h1>
+      <p>Describe a scene, creature, or pattern. Toggle the stitch grid or inspect the extracted yarn palette once it weaves.</p>
+    </section>
+
+    <section class="studio-shell">
+      <form id="studio-form" class="panel">
+        <div class="field">
+          <div class="field-top">
+            <label>Style Loom</label>
+            <span id="loom-count">Ready to swap styles</span>
+          </div>
+          <div id="loom-picker" class="loom-picker" role="group" aria-label="Choose style loom"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="studio-prompt">What should we stitch?</label>
+            <span>Enter to weave</span>
+          </div>
+          <textarea
+            id="studio-prompt"
+            class="prompt-area"
+            placeholder="Describe a cozy scene, flower, animal, or woven pattern..."
+            required
+          >glowing red paper lantern hanging over rainy Kyoto street</textarea>
+
+          <div class="chips" aria-label="Prompt suggestions">
+            <button type="button" class="pill-btn" data-prompt="steaming bowl of ramen with narutomaki and chopsticks on warm linen">ramen bowl</button>
+            <button type="button" class="pill-btn" data-prompt="sleeping orange tabby cat curled on a checkered quilt by a window">tabby quilt</button>
+            <button type="button" class="pill-btn" data-prompt="little green tree frog sitting on a blooming pink lotus leaf">lotus frog</button>
+            <button type="button" class="pill-btn" data-prompt="cozy wooden greenhouse filled with potted terracotta plants">greenhouse</button>
+            <button type="button" class="pill-btn" data-prompt="golden owl perched on a pine branch under crescent moon and stars">starry owl</button>
+            <button type="button" class="pill-btn" data-prompt="vintage turquoise bicycle with a wicker basket of sunflowers">sunflower bike</button>
+          </div>
+        </div>
+
+        <label class="compare-box" for="compare-toggle">
+          <input type="checkbox" id="compare-toggle">
+          <span>
+            <strong>Side-by-Side Comparison</strong>
+            <small>See our Tapestry Loom next to an unstyled canvas on the same seed</small>
+          </span>
+        </label>
+
+        <details class="tweak-drawer">
+          <summary>Fine Loom Adjustments</summary>
+          <div class="tweak-grid">
+            <div class="tweak">
+              <label for="detail-range"><span>Weave Detail</span><output id="detail-val">Balanced</output></label>
+              <input type="range" id="detail-range" min="16" max="32" step="4" value="24">
+            </div>
+            <div class="tweak">
+              <label for="guide-range"><span>Prompt Fidelity</span><output id="guide-val">6.5</output></label>
+              <input type="range" id="guide-range" min="4.0" max="9.5" step="0.5" value="6.5">
+            </div>
+            <div class="tweak">
+              <label for="canvas-size"><span>Canvas Size</span></label>
+              <select id="canvas-size">
+                <option value="1024" selected>Full Quilt (Crisp)</option>
+                <option value="768">Medium Swatch (Faster)</option>
+                <option value="512">Quick Sketch</option>
+              </select>
+            </div>
+            <div class="tweak">
+              <label for="seed-box"><span>Pattern Seed</span></label>
+              <div class="seed-flex">
+                <input type="number" id="seed-box" placeholder="Random" min="0" max="2147483647">
+                <button type="button" id="roll-seed" class="btn-sm" title="Roll new seed">Roll</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <div class="action-row">
+          <button type="submit" id="weave-submit" class="btn btn-primary">Weave Tapestry</button>
+          <button type="button" id="lucky-btn" class="btn btn-secondary">Surprise me</button>
+        </div>
+        <p class="note-quiet">
+          The loom sleeps when idle and wakes automatically on your first weave.
+        </p>
+
+        <div id="studio-error" class="error-msg" role="alert"></div>
+      </form>
+
+      <div class="panel">
+        <div class="stage-top">
+          <span id="stage-caption">Reference tapestry · Koi Pond</span>
+          <div class="stage-tools">
+            <button type="button" id="chart-btn" class="btn-sm" aria-pressed="false">Stitch Grid</button>
+            <button type="button" id="zoom-btn" class="btn-sm">Inspect</button>
+            <a id="save-png" class="btn-sm" href="results/hero_01_1024.png" download="pixtapestry.png">Save PNG ↓</a>
+          </div>
+        </div>
+
+        <div id="canvas-frame" class="canvas-frame">
+          <img
+            id="stage-img"
+            class="canvas-img"
+            src="gallery/hero_01.webp"
+            alt="Tapestry canvas output"
+            fetchpriority="high"
+            width="768"
+            height="768"
+          >
+          <div class="stitch-grid-overlay" aria-hidden="true"></div>
+          <div id="loading-veil" class="loading-veil" aria-live="polite">
+            <div class="thread-bar" aria-hidden="true"></div>
+            <strong id="loading-title">Weaving your tapestry…</strong>
+            <span id="loading-sub" style="font-size:13px;color:var(--muted)">Warming up the loom</span>
+          </div>
+        </div>
+
+        <!-- Extracted Dominant Thread Palette -->
+        <div class="palette-bar">
+          <span class="palette-title">Thread palette (click to copy)</span>
+          <div id="palette-swatches" class="palette-swatches"></div>
+        </div>
+
+        <!-- Saved Personal Quilt Shelf -->
+        <div id="quilt-shelf" class="quilt-shelf" hidden>
+          <div class="shelf-head">
+            <span>Your woven shelf</span>
+            <button type="button" id="clear-shelf" class="btn-sm" style="height:24px;font-size:11px">Clear</button>
+          </div>
+          <div id="shelf-grid" class="shelf-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-in">
+      <span>PixTapestry · crafted by SVX</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Archive</a>
+        <a href="craft.html">Craft</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lb-head">
+      <span id="lightbox-title">Tapestry</span>
+      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+    </div>
+    <img id="lightbox-img" class="lb-img" src="" alt="">
+  </dialog>
+
+  <script src="shared.js" defer></script>
+  <script src="studio.js" defer></script>
+</body>
+</html>
