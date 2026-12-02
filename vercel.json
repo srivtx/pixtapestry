@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/generate.js": {
+      "maxDuration": 60
+    },
+    "api/health.js": {
+      "maxDuration": 60
+    },
+    "api/models.js": {
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/gallery/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

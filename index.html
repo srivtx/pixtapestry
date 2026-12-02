@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    try {
+      const saved = localStorage.getItem("pixtapestry-theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PixTapestry · small pixel-art tapestry models by SVX</title>
+  <meta name="description" content="Specialized pixel-art tapestry generative models trained from a curated Pinterest aesthetic on NVIDIA A100 and served live on serverless Modal L4 GPUs.">
+  <meta name="theme-color" content="#efebe2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23187a72'/><rect x='2' y='1' width='2' height='1' fill='%23df4e26'/><rect x='1' y='2' width='3' height='2' fill='%23df4e26'/><rect x='2' y='2' width='1' height='1' fill='%23fffaf5'/><rect x='4' y='3' width='2' height='2' fill='%23f2683e'/><rect x='5' y='5' width='2' height='1' fill='%23fffaf5'/><rect x='1' y='6' width='2' height='1' fill='%233e8948'/><rect x='6' y='1' width='1' height='2' fill='%233e8948'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Pixelify+Sans:wght@500;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="#top" aria-label="PixTapestry home">
+        <svg width="24" height="24" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" rx="1" fill="#187a72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#df4e26"/>
+          <rect x="1" y="2" width="3" height="2" fill="#df4e26"/>
+          <rect x="2" y="2" width="1" height="1" fill="#fffaf5"/>
+          <rect x="4" y="3" width="2" height="2" fill="#f2683e"/>
+          <rect x="5" y="5" width="2" height="1" fill="#fffaf5"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3e8948"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3e8948"/>
+        </svg>
+        <span class="brand-name">PixTapestry</span>
+        <span class="brand-by">by SVX</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#studio">Live Loom</a>
+        <a href="#specimens">Specimens</a>
+        <a href="#lab">Lab Notes</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+
+      <div class="top-actions">
+        <span id="gpu-status" class="status-pill" data-state="waking" title="Live Modal NVIDIA L4 backend status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="gpu-status-text">L4 · checking</span>
+        </span>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle light or dark paper theme">
+          Ink
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="meta-bar">
+          <span><b>44.47 MB</b> SDXL Rank-16 LoRA · <b>200</b> curated Pinterest tapestries · <b>1024×1024</b> native</span>
+          <span>serverless NVIDIA L4 · $0 idle · multi-model registry</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="wordmark-wrap">
+              <canvas id="loom-wordmark" width="540" height="118" aria-label="Interactive pixel-woven PIXTAPESTRY wordmark — click to re-stitch"></canvas>
+              <span class="wordmark-badge">LOOM v1</span>
+            </div>
+
+            <h1 class="headline">Small models woven from your <em>taste.</em></h1>
+
+            <p class="ticker">
+              <span class="ticker-sq" aria-hidden="true"></span>
+              <span id="hero-ticker">live stitch simulation inside the letters · click wordmark to scatter &amp; re-weave</span>
+            </p>
+
+            <p class="lede">
+              Built from a personal Pinterest pixel-art &amp; alpha-tapestry feed, trained on an NVIDIA A100 in 12 minutes, and served live on a scale-to-zero Modal L4 GPU. Type any idea to weave a crisp 1024×1024 pixel tapestry — or toggle side-by-side A/B mode to watch what 44 MB of weights actually learns.
+            </p>
+
+            <div class="cta-row">
+              <a class="btn btn-primary" href="#studio">Open the Live Loom ↓</a>
+              <a class="btn btn-ghost" href="#specimens">Browse 16 Specimens</a>
+            </div>
+          </div>
+
+          <figure class="hero-specimen">
+            <div class="specimen-mat">
+              <div class="specimen-stage" id="hero-stage">
+                <img
+                  src="gallery/hero_01_1024.webp"
+                  alt="Pixel tapestry of orange and white koi fish swimming in a blue pond with green lily pads"
+                  class="specimen-slide is-active"
+                  width="768"
+                  height="768"
+                  fetchpriority="high"
+                  data-full="results/hero_01_1024.png"
+                  data-caption="fig. 1 · koi fish in blue pond with lily pads · seed 200 · 1024×1024"
+                >
+                <img
+                  src="gallery/hero_02_1024.webp"
+                  alt="Pixel tapestry of a black cat nestled among white daisy flowers on a green meadow"
+                  class="specimen-slide"
+                  width="768"
+                  height="768"
+                  fetchpriority="low"
+                  loading="lazy"
+                  data-full="results/hero_02_1024.png"
+                  data-caption="fig. 2 · black cat in daisy meadow · seed 201 · 1024×1024"
+                >
+                <img
+                  src="gallery/hero_03_1024.webp"
+                  alt="Pixel tapestry of red cherries repeating over a crisp green gingham checkered cloth"
+                  class="specimen-slide"
+                  width="768"
+                  height="768"
+                  fetchpriority="low"
+                  loading="lazy"
+                  data-full="results/hero_03_1024.png"
+                  data-caption="fig. 3 · red cherries on green gingham · seed 202 · 1024×1024"
+                >
+                <img
+                  src="gallery/hero_04_1024.webp"
+                  alt="Pixel tapestry of a curling Japanese ocean wave beneath a pastel pink sunset sky"
+                  class="specimen-slide"
+                  width="768"
+                  height="768"
+                  fetchpriority="low"
+                  loading="lazy"
+                  data-full="results/hero_04_1024.png"
+                  data-caption="fig. 4 · great ocean wave at pink sunset · seed 203 · 1024×1024"
+                >
+              </div>
+              <span class="specimen-corner" id="specimen-tag">1024px · LoRA</span>
+            </div>
+
+            <figcaption id="specimen-caption">
+              fig. 1 · <b>koi fish in blue pond</b> · seed 200 · 28 Euler steps
+            </figcaption>
+
+            <div class="fig-keys" role="group" aria-label="Select hero specimen">
+              <button type="button" class="fig-key" data-idx="0" aria-pressed="true">1</button>
+              <button type="button" class="fig-key" data-idx="1" aria-pressed="false">2</button>
+              <button type="button" class="fig-key" data-idx="2" aria-pressed="false">3</button>
+              <button type="button" class="fig-key" data-idx="3" aria-pressed="false">4</button>
+              <button type="button" class="try-link" id="try-hero-prompt">Load prompt in Loom →</button>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Loom Studio -->
+    <section class="section" id="studio">
+      <div class="wrap">
+        <p class="sec-kicker">01 · Interactive GPU Studio</p>
+        <h2 class="sec-title">Weave on the <em>live loom.</em></h2>
+        <p class="sec-sub">
+          Every prompt runs on your deployed Modal NVIDIA L4 GPU container. Switch models dynamically from the central registry or compare Base SDXL vs your trained LoRA on the same seed.
+        </p>
+
+        <div class="studio-grid">
+          <form id="loom-form" class="bench-card">
+            <div class="field">
+              <div class="field-head">
+                <label>Active Model</label>
+                <span class="field-hint" id="registry-hint">multi-model registry</span>
+              </div>
+              <div class="model-list" id="model-list" role="group" aria-label="Choose generation model"></div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="prompt-input">Tapestry Subject</label>
+                <span class="field-hint">Enter to weave · Shift+Enter newline</span>
+              </div>
+              <textarea
+                id="prompt-input"
+                class="prompt-box"
+                placeholder="Describe a cozy scene or motif — e.g. glowing Kyoto paper lantern hanging over rain puddles at twilight..."
+                required
+              >two orange and white koi fish swimming in blue pond with green lily pads</textarea>
+
+              <div class="chips" aria-label="Quick tapestry prompt recipes">
+                <button type="button" class="chip" data-prompt="steaming bowl of ramen with narutomaki and chopsticks on warm linen">ramen bowl</button>
+                <button type="button" class="chip" data-prompt="sleeping orange tabby cat curled on a checkered quilt by a window">tabby quilt</button>
+                <button type="button" class="chip" data-prompt="glowing red paper lantern hanging over rainy Kyoto street">kyoto lantern</button>
+                <button type="button" class="chip" data-prompt="little green tree frog sitting on a blooming pink lotus leaf">lotus frog</button>
+                <button type="button" class="chip" data-prompt="cozy wooden greenhouse filled with potted terracotta plants and sunshine">greenhouse</button>
+                <button type="button" class="chip" data-prompt="golden owl perched on a pine branch under crescent moon and stars">starry owl</button>
+              </div>
+            </div>
+
+            <label class="ab-toggle" for="ab-compare">
+              <input type="checkbox" id="ab-compare">
+              <span>
+                <strong>Side-by-Side A/B Compare</strong>
+                <small>Weave the same seed on both Base SDXL and PixTapestry LoRA</small>
+              </span>
+            </label>
+
+            <details class="fine-controls">
+              <summary>Loom Controls (Steps, Guidance, Size, Seed)</summary>
+              <div class="controls-grid">
+                <div class="ctrl">
+                  <label for="steps-input"><span>Steps</span><output id="steps-val">24</output></label>
+                  <input type="range" id="steps-input" min="12" max="36" value="24">
+                </div>
+                <div class="ctrl">
+                  <label for="cfg-input"><span>Guidance (CFG)</span><output id="cfg-val">6.5</output></label>
+                  <input type="range" id="cfg-input" min="3.0" max="10.0" step="0.5" value="6.5">
+                </div>
+                <div class="ctrl">
+                  <label for="size-input"><span>Resolution</span></label>
+                  <select id="size-input">
+                    <option value="1024" selected>1024 × 1024 (Native)</option>
+                    <option value="768">768 × 768 (Faster)</option>
+                    <option value="512">512 × 512 (Quick Draft)</option>
+                  </select>
+                </div>
+                <div class="ctrl">
+                  <label for="seed-input"><span>Seed</span><span>locked / random</span></label>
+                  <div class="seed-row">
+                    <input type="number" id="seed-input" placeholder="Random" min="0" max="2147483647">
+                    <button type="button" id="rand-seed" class="icon-btn" title="Roll random seed">🎲</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <div class="submit-row">
+              <button type="submit" id="weave-btn" class="btn btn-primary">
+                Weave Tapestry
+              </button>
+              <button type="button" id="surprise-btn" class="btn btn-ghost">Surprise me</button>
+            </div>
+            <p class="run-note">
+              Trigger token <code>pixtapestry pixel art tapestry</code> is applied automatically by the backend registry. First request after idle wakes the L4 GPU in ~15–25s; warm runs take ~5–6s.
+            </p>
+
+            <div id="error-banner" class="error-banner" role="alert"></div>
+          </form>
+
+          <div class="viewport-card">
+            <div class="viewport-bar">
+              <span id="viewport-label">ready · showing reference specimen</span>
+              <div class="viewport-tools">
+                <button type="button" id="grid-toggle" class="icon-btn" aria-pressed="false" title="Overlay cross-stitch chart grid">Grid</button>
+                <button type="button" id="inspect-btn" class="icon-btn" title="Inspect fullscreen">Zoom</button>
+                <a id="download-btn" class="icon-btn" href="results/hero_01_1024.png" download="pixtapestry-specimen.png" style="text-decoration:none">PNG ↓</a>
+              </div>
+            </div>
+
+            <div id="loom-frame" class="loom-frame">
+              <img
+                id="loom-output-img"
+                class="loom-img"
+                src="gallery/hero_01_1024.webp"
+                alt="Generated pixel tapestry output"
+                width="768"
+                height="768"
+              >
+              <div class="grid-overlay" aria-hidden="true"></div>
+              <div id="weaving-veil" class="weaving-veil" aria-live="polite">
+                <div class="loom-shuttle" aria-hidden="true"></div>
+                <div id="weaving-status" class="weaving-status">Weaving on Modal NVIDIA L4…</div>
+                <div id="weaving-sub" class="weaving-sub">0.0s elapsed</div>
+              </div>
+            </div>
+
+            <div class="output-meta" id="output-meta">
+              <span>model: pixtapestry-sdxl-v1</span>
+              <span>seed: 200 · 1024px</span>
+              <span>A100 ref: 3.1s</span>
+            </div>
+
+            <div class="history-wrap" id="history-wrap" hidden>
+              <div class="history-head">
+                <span>session loom archive</span>
+                <span id="history-count">0 weaves</span>
+              </div>
+              <div class="history-strip" id="history-strip"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Specimen Gallery -->
+    <section class="section" id="specimens">
+      <div class="wrap">
+        <p class="sec-kicker">02 · Curated Specimens</p>
+        <h2 class="sec-title">Sixteen prompts, one <em>woven hand.</em></h2>
+        <p class="sec-sub">
+          Generated straight out of the 800-step A100 checkpoint with zero cherry-picking — click any image to inspect full-resolution stitches.
+        </p>
+
+        <div class="showcase-layout">
+          <div class="showcase-big">
+            <img
+              src="gallery/sdxl_showcase_grid.webp"
+              data-full="results/sdxl_showcase_grid.png"
+              data-caption="16-prompt showcase grid · PixTapestry SDXL Rank-16 LoRA (44.47 MB)"
+              alt="4 by 4 grid of 16 generated pixel-art tapestries including koi pond, black cat, cherries, Great Wave, cottage with sheep, cherry blossoms, crescent moon, frogs, strawberries, butterflies, ducks, poppies, swimming pool, teacup, mushrooms, and sunflowers"
+              loading="lazy"
+              width="1280"
+              height="1280"
+            >
+          </div>
+
+          <div class="showcase-aside">
+            <div class="mini-card">
+              <img src="gallery/hero_01_1024.webp" data-full="results/hero_01_1024.png" data-caption="Koi fish in blue pond · 1024×1024" alt="Koi pond tapestry" loading="lazy" width="768" height="768">
+              <span>01 · koi pond &amp; lily pads</span>
+            </div>
+            <div class="mini-card">
+              <img src="gallery/hero_02_1024.webp" data-full="results/hero_02_1024.png" data-caption="Black cat in daisy meadow · 1024×1024" alt="Black cat in daisies tapestry" loading="lazy" width="768" height="768">
+              <span>02 · black cat in daisies</span>
+            </div>
+            <div class="mini-card">
+              <img src="gallery/hero_03_1024.webp" data-full="results/hero_03_1024.png" data-caption="Red cherries on green gingham · 1024×1024" alt="Red cherries gingham tapestry" loading="lazy" width="768" height="768">
+              <span>03 · cherries on gingham</span>
+            </div>
+            <div class="mini-card">
+              <img src="gallery/hero_04_1024.webp" data-full="results/hero_04_1024.png" data-caption="Great ocean wave at pink sunset · 1024×1024" alt="Great ocean wave pink sunset tapestry" loading="lazy" width="768" height="768">
+              <span>04 · pink sunset wave</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab Notes -->
+    <section class="section" id="lab">
+      <div class="wrap">
+        <p class="sec-kicker">03 · Lab Notes &amp; Honest Benchmarks</p>
+        <h2 class="sec-title">What worked — and what <em>didn't.</em></h2>
+        <p class="sec-sub">
+          Before landing on the 44.5 MB SDXL Rank-16 LoRA, we also trained a pure from-scratch 10.55M-parameter Rectified Flow model directly in 64×64 pixel space. Both runs are documented honestly below.
+        </p>
+
+        <div class="ribbon-list" aria-label="Experiment comparison bars">
+          <div class="ribbon-head">
+            <span>experiment · weights &amp; compute</span>
+            <span>bar length = native output fidelity</span>
+          </div>
+          <div class="ribbon-row">
+            <div class="ribbon-track" style="--rc: var(--vermilion)">
+              <div class="ribbon-bar" style="--w: 100%">
+                <b>PixTapestry SDXL LoRA</b>
+                <em>44.5 MB · 1024px</em>
+              </div>
+            </div>
+            <div class="ribbon-note">800 steps (12.7 min on A100) · Min-SNR-5 + pre-cached latents · crisp objects &amp; weave</div>
+          </div>
+          <div class="ribbon-row">
+            <div class="ribbon-track" style="--rc: var(--teal)">
+              <div class="ribbon-bar" style="--w: 42%">
+                <b>PixelFlow-10M Scratch</b>
+                <em>20.2 MB · 64px</em>
+              </div>
+            </div>
+            <div class="ribbon-note">4,000 steps (3.4 min on A100) · Logit-Normal Rectified Flow · learned palettes, blobby shapes</div>
+          </div>
+          <div class="ribbon-row">
+            <div class="ribbon-track" style="--rc: var(--moss)">
+              <div class="ribbon-bar" style="--w: 76%">
+                <b>Hosting · Modal L4</b>
+                <em>$0 idle · ~$0.0013/img</em>
+              </div>
+            </div>
+            <div class="ribbon-note">Multi-model PEFT hot-swap via Modal Volume + Vercel Edge frontend</div>
+          </div>
+        </div>
+
+        <div class="lab-cards">
+          <article class="lab-card">
+            <h3>Min-SNR-5 Convergence (SDXL LoRA)</h3>
+            <p>Pre-caching all 400 VAE latents and dual CLIP embeddings once freed ~10 GB VRAM and drove stable convergence to <code>0.0651</code> loss in 12.66 minutes.</p>
+            <img
+              src="gallery/sdxl_training_loss.webp"
+              data-full="results/sdxl_training_loss.png"
+              data-caption="PixTapestry SDXL LoRA Min-SNR-5 training loss curve (Modal A100)"
+              alt="Training loss curve for PixTapestry SDXL LoRA over 800 steps"
+              loading="lazy"
+              width="1000"
+              height="438"
+            >
+          </article>
+
+          <article class="lab-card">
+            <h3>From-Scratch Baseline (PixelFlow-10M)</h3>
+            <p>Trained from random noise on 740 pins with zero VAE. Proved why pretrained visual priors matter: 10M parameters nailed color framing, but needed SDXL priors for crisp koi, cats, and waves.</p>
+            <img
+              src="gallery/pixelflow_10m_samples.webp"
+              data-full="results/pixelflow_10m_samples.png"
+              data-caption="PixelFlow-10M from-scratch 64×64 Rectified Flow baseline at step 4000"
+              alt="16 painterly 64 by 64 pixel samples from the from-scratch PixelFlow-10M baseline"
+              loading="lazy"
+              width="768"
+              height="768"
+            >
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-in">
+      <span>PixTapestry · curated, trained &amp; woven by SVX · served on Modal L4 + Vercel</span>
+      <div class="foot-links">
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a href="HOSTING_PLAN.md" target="_blank" rel="noreferrer">Hosting Architecture</a>
+        <a href="#studio">Back to Loom ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Native Lightbox Dialog with closedby="any" + Safari fallback -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-head">
+      <span id="lightbox-title">Specimen inspection</span>
+      <form method="dialog">
+        <button type="submit" class="icon-btn">Close (Esc)</button>
+      </form>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
