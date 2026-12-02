@@ -1,0 +1,75 @@
+{
+  "default_model": "pixtapestry-sdxl-v1",
+  "models": [
+    {
+      "id": "pixtapestry-sdxl-v1",
+      "name": "PixTapestry SDXL v1",
+      "family": "sdxl-lora",
+      "status": "ready",
+      "description": "Rank-16 SDXL LoRA trained on 200 curated Pinterest pixel-art tapestries (800 steps, Min-SNR-5, A100).",
+      "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+      "vae_model": "madebyollin/sdxl-vae-fp16-fix",
+      "weights_file": "pixtapestry_sdxl_lora.safetensors",
+      "weights_size_mb": 44.47,
+      "lora_rank": 16,
+      "lora_alpha": 16,
+      "target_modules": ["to_k", "to_q", "to_v", "to_out.0"],
+      "trigger_prefix": "pixtapestry pixel art tapestry",
+      "default_negative_prompt": "blurry, photorealistic, 3d render, photograph, messy, noisy, watermark, text, low quality, smooth gradients",
+      "default_steps": 24,
+      "default_guidance": 6.5,
+      "default_size": 1024,
+      "default_lora_scale": 1.0,
+      "sample_prompts": [
+        "two orange and white koi fish swimming in blue pond with green lily pads",
+        "cute black cat surrounded by white daisy flowers on green background",
+        "great ocean wave under pastel pink sunset sky",
+        "cozy cottage house with white sheep in green meadow",
+        "red and white spotted mushroom in mossy forest",
+        "golden crescent moon and twinkling stars in dark indigo night sky"
+      ]
+    },
+    {
+      "id": "sdxl-base-compare",
+      "name": "SDXL 1.0 Base (A/B Compare)",
+      "family": "sdxl-base",
+      "status": "ready",
+      "description": "Unmodified SDXL 1.0 base model (no LoRA) for live side-by-side comparison against PixTapestry LoRAs.",
+      "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+      "vae_model": "madebyollin/sdxl-vae-fp16-fix",
+      "weights_file": null,
+      "weights_size_mb": 0.0,
+      "trigger_prefix": "pixel art tapestry",
+      "default_negative_prompt": "blurry, photorealistic, 3d render, photograph, watermark, low quality",
+      "default_steps": 24,
+      "default_guidance": 6.5,
+      "default_size": 1024,
+      "default_lora_scale": 0.0,
+      "sample_prompts": [
+        "two orange and white koi fish swimming in blue pond with green lily pads",
+        "cute black cat surrounded by white daisy flowers on green background"
+      ]
+    },
+    {
+      "id": "pixelflow-10m-scratch",
+      "name": "PixelFlow-10M (From Scratch Lab)",
+      "family": "rectified-flow-scratch",
+      "status": "experimental",
+      "description": "Standalone 10.55M-parameter (20.18 MB) pixel-space Rectified Flow UNet trained from random initialization on 740 pins.",
+      "base_model": null,
+      "vae_model": null,
+      "weights_file": "pixelflow_10m_fp16.pt",
+      "weights_size_mb": 20.18,
+      "trigger_prefix": "pixel art tapestry",
+      "default_negative_prompt": "",
+      "default_steps": 25,
+      "default_guidance": 3.5,
+      "default_size": 64,
+      "default_lora_scale": 1.0,
+      "sample_prompts": [
+        "pink cherry blossom flower",
+        "cute yellow duck pixel art"
+      ]
+    }
+  ]
+}

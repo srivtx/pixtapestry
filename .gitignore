@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.safetensors
+*.pt
+*.zip
+data/
+modal_outputs*/
+.env
+.env.local
+node_modules/
+.next/

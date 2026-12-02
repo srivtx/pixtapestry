@@ -1,0 +1,37 @@
+{
+  "experiments": {
+    "pixtapestry_sdxl_lora_v1": {
+      "architecture": "SDXL 1.0 + Rank-16 Attention LoRA (to_q, to_k, to_v, to_out.0)",
+      "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+      "vae": "madebyollin/sdxl-vae-fp16-fix",
+      "trainable_params": 23224320,
+      "weights_size_mb": 44.47,
+      "dataset_images": 200,
+      "effective_augmented_views": 400,
+      "training_steps": 800,
+      "loss_weighting": "Min-SNR-5",
+      "precision": "bfloat16",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "train_seconds": 759.3,
+      "final_loss": 0.0651,
+      "native_resolution": "1024x1024",
+      "inference_ms_per_image_a100": 3099.2,
+      "estimated_cost_per_image_l4_usd": 0.0013
+    },
+    "pixelflow_10m_from_scratch": {
+      "architecture": "PixelFlowUNet (64x64 direct pixel-space Rectified Flow, zero VAE)",
+      "trainable_params": 10553347,
+      "weights_size_mb": 20.18,
+      "dataset_images": 740,
+      "training_steps": 4000,
+      "timestep_sampling": "Logit-Normal (SD3/FLUX)",
+      "precision": "bfloat16 + torch.compile",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "train_seconds": 206.6,
+      "final_loss": 0.1218,
+      "native_resolution": "64x64",
+      "inference_ms_per_image_a100": 877.1,
+      "inference_ms_per_image_cpu": 10003.4
+    }
+  }
+}

@@ -1,0 +1,12 @@
+modal>=1.0.0
+torch>=2.6.0
+diffusers>=0.32.0
+transformers>=4.46.0
+peft>=0.13.0
+accelerate>=1.0.0
+safetensors>=0.4.5
+pillow>=10.0.0
+numpy>=1.26.0
+matplotlib>=3.8.0
+fastapi[standard]>=0.115.0
+pydantic>=2.7.0
