@@ -82,7 +82,12 @@
             placeholder="Try: glowing red paper lantern over a rainy Kyoto street..."
             autocomplete="off"
           >
-          <button type="submit" class="btn btn-primary">Weave in Studio →</button>
+          <button type="submit" class="btn btn-primary">
+            <span>Weave in Studio</span>
+            <svg class="ui-ico arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+            </svg>
+          </button>
         </form>
 
         <div class="hero-prompts" aria-label="Inspiration prompts">
@@ -97,31 +102,31 @@
         <div class="quilt-strip">
           <figure class="quilt-card">
             <div class="square-media">
-              <img src="gallery/hero_01.webp" data-full="results/hero_01_1024.png" data-caption="Koi Pond &amp; Lily Pads" alt="Pixel tapestry of koi fish and lily pads" fetchpriority="high" width="768" height="768">
+              <img src="gallery/hero_01.webp" data-full="results/hero_01_1024.png" data-caption="Koi Pond &amp; Lily Pads" data-remix="two orange and white koi fish swimming in blue pond with green lily pads" alt="Pixel tapestry of koi fish and lily pads" fetchpriority="high" width="768" height="768">
             </div>
             <figcaption><span>Koi Pond</span><span>Tapestry</span></figcaption>
           </figure>
           <figure class="quilt-card">
             <div class="square-media">
-              <img src="gallery/hero_02.webp" data-full="results/hero_02_1024.png" data-caption="Black Cat in Daisies" alt="Pixel tapestry of a black cat nestled in white daisies" width="768" height="768">
+              <img src="gallery/hero_02.webp" data-full="results/hero_02_1024.png" data-caption="Black Cat in Daisies" data-remix="cute black cat surrounded by white daisy flowers on green background" alt="Pixel tapestry of a black cat nestled in white daisies" width="768" height="768">
             </div>
             <figcaption><span>Daisy Cat</span><span>Meadow</span></figcaption>
           </figure>
           <figure class="quilt-card">
             <div class="square-media">
-              <img src="gallery/hero_04.webp" data-full="results/hero_04_1024.png" data-caption="Pink Sunset Wave" alt="Pixel tapestry of a curling ocean wave at pink sunset" width="768" height="768">
+              <img src="gallery/hero_04.webp" data-full="results/hero_04_1024.png" data-caption="Pink Sunset Wave" data-remix="great ocean wave under pastel pink sunset sky" alt="Pixel tapestry of a curling ocean wave at pink sunset" width="768" height="768">
             </div>
             <figcaption><span>Sunset Wave</span><span>Ocean</span></figcaption>
           </figure>
           <figure class="quilt-card">
             <div class="square-media">
-              <img src="gallery/tile_05.webp" data-full="gallery/tile_05.webp" data-caption="Cottage &amp; Sheep Meadow" alt="Pixel tapestry of cozy cottages and sheep on a green hillside" width="384" height="384">
+              <img src="gallery/tile_05.webp" data-full="gallery/tile_05.webp" data-caption="Cottage &amp; Sheep Meadow" data-remix="cozy cottage house with white sheep in green meadow" alt="Pixel tapestry of cozy cottages and sheep on a green hillside" width="384" height="384">
             </div>
             <figcaption><span>Hillside Sheep</span><span>Cozy</span></figcaption>
           </figure>
           <figure class="quilt-card">
             <div class="square-media">
-              <img src="gallery/tile_06.webp" data-full="gallery/tile_06.webp" data-caption="Cherry Blossom Grid" alt="Pixel tapestry of pink cherry blossoms on woven linen" width="384" height="384">
+              <img src="gallery/tile_06.webp" data-full="gallery/tile_06.webp" data-caption="Cherry Blossom Grid" data-remix="blooming pink cherry blossom flower on cream grid" alt="Pixel tapestry of pink cherry blossoms on woven linen" width="384" height="384">
             </div>
             <figcaption><span>Sakura Weave</span><span>Floral</span></figcaption>
           </figure>
@@ -137,35 +142,176 @@
             <p class="kicker">Inside the atelier</p>
             <h2 class="sec-h2">Built for focus, not <em>endless</em> generic noise.</h2>
           </div>
-          <a class="btn btn-secondary" href="gallery.html">Explore full archive →</a>
+          <a class="btn btn-secondary" href="gallery.html">
+            <span>Explore full archive</span>
+            <svg class="ui-ico arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+            </svg>
+          </a>
         </div>
 
         <div class="pillars">
-          <article class="pillar">
+          <article class="pillar" data-tone="terracotta">
             <div>
-              <div class="pillar-icon" aria-hidden="true">❖</div>
-              <h3>The Live Loom</h3>
+              <div class="pillar-head">
+                <div class="pixel-emblem" aria-hidden="true">
+                  <!-- Bespoke 16x16 Pixel Wooden Weaving Loom & Shuttle -->
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="#f6f1e7"/>
+                    <!-- Wooden loom frame -->
+                    <rect x="1" y="1" width="14" height="2" fill="#6f4930"/>
+                    <rect x="2" y="1" width="12" height="1" fill="#9a6845"/>
+                    <rect x="1" y="13" width="14" height="2" fill="#6f4930"/>
+                    <rect x="2" y="13" width="12" height="1" fill="#9a6845"/>
+                    <rect x="1" y="3" width="2" height="10" fill="#6f4930"/>
+                    <rect x="13" y="3" width="2" height="10" fill="#6f4930"/>
+                    <rect x="2" y="3" width="1" height="10" fill="#87593a"/>
+                    <!-- Vertical linen warp threads -->
+                    <rect x="4" y="3" width="1" height="10" fill="#d9cfbc"/>
+                    <rect x="6" y="3" width="1" height="10" fill="#d9cfbc"/>
+                    <rect x="8" y="3" width="1" height="10" fill="#d9cfbc"/>
+                    <rect x="10" y="3" width="1" height="10" fill="#d9cfbc"/>
+                    <rect x="12" y="3" width="1" height="10" fill="#d9cfbc"/>
+                    <!-- Woven indigo band -->
+                    <rect x="3" y="3" width="10" height="2" fill="#1f5f72"/>
+                    <rect x="4" y="3" width="1" height="1" fill="#54a7c0"/>
+                    <rect x="6" y="4" width="1" height="1" fill="#54a7c0"/>
+                    <rect x="8" y="3" width="1" height="1" fill="#54a7c0"/>
+                    <rect x="10" y="4" width="1" height="1" fill="#54a7c0"/>
+                    <rect x="12" y="3" width="1" height="1" fill="#54a7c0"/>
+                    <!-- Woven terracotta band -->
+                    <rect x="3" y="5" width="10" height="2" fill="#d84a24"/>
+                    <rect x="3" y="5" width="1" height="1" fill="#f2845e"/>
+                    <rect x="5" y="6" width="1" height="1" fill="#f2845e"/>
+                    <rect x="7" y="5" width="1" height="1" fill="#f2845e"/>
+                    <rect x="9" y="6" width="1" height="1" fill="#f2845e"/>
+                    <rect x="11" y="5" width="1" height="1" fill="#f2845e"/>
+                    <!-- Woven saffron & sage bands -->
+                    <rect x="3" y="7" width="10" height="1" fill="#e2a325"/>
+                    <rect x="4" y="7" width="1" height="1" fill="#f7cf6c"/>
+                    <rect x="8" y="7" width="1" height="1" fill="#f7cf6c"/>
+                    <rect x="12" y="7" width="1" height="1" fill="#f7cf6c"/>
+                    <rect x="3" y="8" width="10" height="2" fill="#3c7e4a"/>
+                    <rect x="5" y="8" width="1" height="1" fill="#6fb97e"/>
+                    <rect x="7" y="9" width="1" height="1" fill="#6fb97e"/>
+                    <rect x="9" y="8" width="1" height="1" fill="#6fb97e"/>
+                    <rect x="11" y="9" width="1" height="1" fill="#6fb97e"/>
+                    <!-- Shuttle gliding across bottom weft -->
+                    <rect x="5" y="11" width="9" height="1" fill="#b77e52"/>
+                    <rect x="6" y="11" width="6" height="1" fill="#d84a24"/>
+                    <rect x="14" y="11" width="1" height="1" fill="#f2845e"/>
+                  </svg>
+                </div>
+                <span class="pillar-kicker">Interactive</span>
+              </div>
+              <h3><a class="card-link" href="studio.html">The Live Loom</a></h3>
               <p>Type any cozy motif, toggle cross-stitch chart grids, inspect the woven thread palette, and save your favorite pieces straight to your shelf.</p>
             </div>
-            <a class="text-link" href="studio.html">Open Studio →</a>
+            <div class="pillar-foot" aria-hidden="true">
+              <span>Open Studio</span>
+              <svg class="ui-ico arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+              </svg>
+            </div>
           </article>
 
-          <article class="pillar">
+          <article class="pillar" data-tone="indigo">
             <div>
-              <div class="pillar-icon" aria-hidden="true">▦</div>
-              <h3>Tapestry Archive</h3>
+              <div class="pillar-head">
+                <div class="pixel-emblem" aria-hidden="true">
+                  <!-- Bespoke 16x16 Pixel Framed 4-Tile Tapestry Exhibition Swatch -->
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="#2b241d"/>
+                    <rect x="1" y="1" width="14" height="14" fill="#efe8db"/>
+                    <!-- Q1: Mini Koi Pond -->
+                    <rect x="2" y="2" width="5" height="5" fill="#1f5f72"/>
+                    <rect x="3" y="3" width="2" height="1" fill="#e85d2a"/>
+                    <rect x="4" y="4" width="2" height="1" fill="#e85d2a"/>
+                    <rect x="5" y="5" width="1" height="1" fill="#faf7f0"/>
+                    <rect x="2" y="6" width="2" height="1" fill="#3c7e4a"/>
+                    <!-- Q2: Mini Daisy Meadow -->
+                    <rect x="9" y="2" width="5" height="5" fill="#3c7e4a"/>
+                    <rect x="10" y="3" width="3" height="1" fill="#faf7f0"/>
+                    <rect x="11" y="2" width="1" height="3" fill="#faf7f0"/>
+                    <rect x="11" y="3" width="1" height="1" fill="#e5a823"/>
+                    <rect x="12" y="5" width="2" height="1" fill="#faf7f0"/>
+                    <rect x="13" y="5" width="1" height="1" fill="#e5a823"/>
+                    <!-- Q3: Mini Pink Sunset Wave -->
+                    <rect x="2" y="9" width="5" height="5" fill="#f39cb8"/>
+                    <rect x="5" y="9" width="2" height="1" fill="#f9d876"/>
+                    <rect x="2" y="11" width="4" height="3" fill="#4f376d"/>
+                    <rect x="2" y="12" width="5" height="2" fill="#1f5f72"/>
+                    <rect x="4" y="11" width="2" height="1" fill="#faf7f0"/>
+                    <!-- Q4: Mini Gingham Cherries -->
+                    <rect x="9" y="9" width="5" height="5" fill="#faf7f0"/>
+                    <rect x="9" y="9" width="2" height="2" fill="#b8e0b0"/>
+                    <rect x="13" y="9" width="1" height="2" fill="#b8e0b0"/>
+                    <rect x="11" y="11" width="2" height="2" fill="#b8e0b0"/>
+                    <rect x="9" y="13" width="2" height="1" fill="#b8e0b0"/>
+                    <rect x="11" y="10" width="1" height="2" fill="#3c7e4a"/>
+                    <rect x="10" y="12" width="2" height="2" fill="#d84a24"/>
+                    <rect x="12" y="11" width="2" height="2" fill="#ee653d"/>
+                  </svg>
+                </div>
+                <span class="pillar-kicker">Curated</span>
+              </div>
+              <h3><a class="card-link" href="gallery.html">Tapestry Archive</a></h3>
               <p>Browse our curated exhibition of creatures, botanicals, skies, and checkered patterns — and remix any piece as a starting point in one click.</p>
             </div>
-            <a class="text-link" href="gallery.html">Browse Archive →</a>
+            <div class="pillar-foot" aria-hidden="true">
+              <span>Browse Archive</span>
+              <svg class="ui-ico arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+              </svg>
+            </div>
           </article>
 
-          <article class="pillar">
+          <article class="pillar" data-tone="sage">
             <div>
-              <div class="pillar-icon" aria-hidden="true">✦</div>
-              <h3>The Craft</h3>
+              <div class="pillar-head">
+                <div class="pixel-emblem" aria-hidden="true">
+                  <!-- Bespoke 16x16 Pixel Embroidery Cloth, Needle & Golden Cross-Stitch -->
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                    <rect width="16" height="16" fill="#1f5f72"/>
+                    <rect x="1" y="1" width="14" height="14" fill="#184d5d"/>
+                    <rect x="2" y="2" width="12" height="12" fill="#1f5f72"/>
+                    <!-- Golden cross-stitch diamond motif -->
+                    <rect x="5" y="8" width="1" height="1" fill="#eeb543"/>
+                    <rect x="4" y="9" width="3" height="1" fill="#eeb543"/>
+                    <rect x="3" y="10" width="5" height="1" fill="#f7d57c"/>
+                    <rect x="4" y="11" width="3" height="1" fill="#eeb543"/>
+                    <rect x="5" y="12" width="1" height="1" fill="#eeb543"/>
+                    <rect x="5" y="10" width="1" height="1" fill="#d84a24"/>
+                    <!-- Flowing terracotta silk thread loop -->
+                    <rect x="6" y="11" width="3" height="1" fill="#d84a24"/>
+                    <rect x="9" y="10" width="2" height="1" fill="#ee653d"/>
+                    <rect x="11" y="8" width="1" height="2" fill="#ee653d"/>
+                    <rect x="11" y="6" width="2" height="2" fill="#d84a24"/>
+                    <rect x="12" y="4" width="1" height="2" fill="#ee653d"/>
+                    <!-- Crisp diagonal steel sewing needle -->
+                    <rect x="12" y="3" width="1" height="1" fill="#faf7f0"/>
+                    <rect x="11" y="4" width="1" height="1" fill="#d8d3c8"/>
+                    <rect x="10" y="5" width="1" height="1" fill="#faf7f0"/>
+                    <rect x="9" y="6" width="1" height="1" fill="#faf7f0"/>
+                    <rect x="8" y="7" width="1" height="1" fill="#d8d3c8"/>
+                    <rect x="7" y="8" width="1" height="1" fill="#faf7f0"/>
+                    <!-- Tiny star glint in upper-left -->
+                    <rect x="4" y="3" width="1" height="3" fill="#faf7f0"/>
+                    <rect x="3" y="4" width="3" height="1" fill="#faf7f0"/>
+                    <rect x="4" y="4" width="1" height="1" fill="#eeb543"/>
+                  </svg>
+                </div>
+                <span class="pillar-kicker">Philosophy</span>
+              </div>
+              <h3><a class="card-link" href="craft.html">The Craft</a></h3>
               <p>Why we build small, taste-driven visual worlds instead of giant generalist tools — plus a peek at the next style packs coming to the loom.</p>
             </div>
-            <a class="text-link" href="craft.html">Read our story →</a>
+            <div class="pillar-foot" aria-hidden="true">
+              <span>Read our story</span>
+              <svg class="ui-ico arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8h9M8.5 4l4 4-4 4"/>
+              </svg>
+            </div>
           </article>
         </div>
       </div>
@@ -182,18 +328,47 @@
               Before letting the loom weave a full scene, paint a quick motif right here on linen — pick a thread color, draw directly on the cloth, or stamp a starter flower and save it as a crisp sprite.
             </p>
 
+            <div class="swatch-header">
+              <span>Thread spool</span>
+              <span id="swatch-active-name" class="swatch-active-name">Koi Vermilion</span>
+            </div>
             <div class="swatch-row" id="swatch-palette" role="group" aria-label="Pick stitch thread color"></div>
 
-            <div class="stitch-tools" style="justify-content:flex-start">
-              <button type="button" id="stamp-blossom" class="btn-sm">Stamp Flower</button>
-              <button type="button" id="stamp-koi" class="btn-sm">Stamp Koi</button>
-              <button type="button" id="clear-pad" class="btn-sm">Clear Cloth</button>
-              <button type="button" id="save-swatch" class="btn-sm">Download PNG ↓</button>
+            <div class="stitch-tools">
+              <button type="button" id="stamp-blossom" class="btn-sm">
+                <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="8" cy="8" r="2"/>
+                  <path d="M8 2.5a2 2 0 0 1 2 2c0 1.2-2 1.5-2 1.5S6 5.7 6 4.5a2 2 0 0 1 2-2ZM8 13.5a2 2 0 0 0 2-2c0-1.2-2-1.5-2-1.5s-2 .3-2 1.5a2 2 0 0 0 2 2ZM2.5 8a2 2 0 0 1 2-2c1.2 0 1.5 2 1.5 2s-.3 2-1.5 2a2 2 0 0 1-2-2ZM13.5 8a2 2 0 0 0-2-2c-1.2 0-1.5 2-1.5 2s.3 2 1.5 2a2 2 0 0 0 2-2Z"/>
+                </svg>
+                <span>Stamp Flower</span>
+              </button>
+              <button type="button" id="stamp-koi" class="btn-sm">
+                <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 8c-2 3-5.2 3.5-8 1.5L2.5 11V5L5 6.5C7.8 4.5 11 5 13 8Z"/>
+                  <circle cx="10" cy="7.5" r=".7" fill="currentColor" stroke="none"/>
+                </svg>
+                <span>Stamp Koi</span>
+              </button>
+              <button type="button" id="clear-pad" class="btn-sm">
+                <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 13h10M4.5 10.5 9.8 5.2a1.4 1.4 0 0 1 2 0l1.5 1.5a1.4 1.4 0 0 1 0 2L9 13H6.5L4.5 11Z"/>
+                </svg>
+                <span>Clear Cloth</span>
+              </button>
+              <button type="button" id="save-swatch" class="btn-sm">
+                <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M8 2.5v8M5 7.5l3 3 3-3M3 13h10"/>
+                </svg>
+                <span>Download PNG</span>
+              </button>
             </div>
           </div>
 
           <div class="stitch-pad-wrap">
-            <canvas id="mini-stitch-canvas" width="360" height="360" aria-label="Interactive pixel stitch drawing cloth"></canvas>
+            <div class="stitch-frame">
+              <canvas id="mini-stitch-canvas" width="360" height="360" aria-label="Interactive pixel stitch drawing cloth"></canvas>
+            </div>
+            <span class="stitch-hint">Click or drag across the cloth to stitch</span>
           </div>
         </div>
       </div>
@@ -202,12 +377,29 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span>PixTapestry · crafted by SVX</span>
+      <span class="footer-brand">
+        <svg class="brand-mark" style="width:20px;height:20px;border-radius:4px" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span>PixTapestry · crafted by SVX</span>
+      </span>
       <div class="footer-links">
         <a href="studio.html">Studio</a>
         <a href="gallery.html">Archive</a>
         <a href="craft.html">Craft</a>
-        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">
+          <span>GitHub</span>
+          <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 10.5 11 5M6.5 5H11v4.5"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -215,9 +407,12 @@
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lb-head">
       <span id="lightbox-title">Tapestry</span>
-      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      <div class="lb-actions">
+        <a id="lightbox-remix" class="btn-sm" href="studio.html" hidden>Remix in Studio</a>
+        <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      </div>
     </div>
-    <img id="lightbox-img" class="lb-img" src="" alt="">
+    <img id="lightbox-img" class="lb-img" alt="">
   </dialog>
 
   <script src="shared.js" defer></script>

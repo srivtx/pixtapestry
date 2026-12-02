@@ -48,7 +48,7 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span id="loom-status-text">Checking loom</span>
         </span>
-        <button type="button" id="theme-toggle" class="btn-sm">Ink</button>
+        <button type="button" id="theme-toggle" class="btn-sm" aria-label="Switch between linen and ink theme">Ink</button>
       </div>
     </div>
   </header>
@@ -101,7 +101,12 @@
         </label>
 
         <details class="tweak-drawer">
-          <summary>Fine Loom Adjustments</summary>
+          <summary>
+            <span>Fine Loom Adjustments</span>
+            <svg class="ui-ico-sm drawer-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 6l4 4 4-4"/>
+            </svg>
+          </summary>
           <div class="tweak-grid">
             <div class="tweak">
               <label for="detail-range"><span>Weave Detail</span><output id="detail-val">Balanced</output></label>
@@ -130,8 +135,18 @@
         </details>
 
         <div class="action-row">
-          <button type="submit" id="weave-submit" class="btn btn-primary">Weave Tapestry</button>
-          <button type="button" id="lucky-btn" class="btn btn-secondary">Surprise me</button>
+          <button type="submit" id="weave-submit" class="btn btn-primary">
+            <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 5h11M2.5 8h11M2.5 11h11M5 2.5v11M11 2.5v11"/>
+            </svg>
+            <span>Weave Tapestry</span>
+          </button>
+          <button type="button" id="lucky-btn" class="btn btn-secondary">
+            <svg class="ui-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 2v2.5M8 11.5V14M2 8h2.5M11.5 8H14M4 4l1.7 1.7M10.3 10.3 12 12M12 4l-1.7 1.7M5.7 10.3 4 12"/>
+            </svg>
+            <span>Surprise me</span>
+          </button>
         </div>
         <p class="note-quiet">
           The loom sleeps when idle and wakes automatically on your first weave.
@@ -144,9 +159,25 @@
         <div class="stage-top">
           <span id="stage-caption">Reference tapestry · Koi Pond</span>
           <div class="stage-tools">
-            <button type="button" id="chart-btn" class="btn-sm" aria-pressed="false">Stitch Grid</button>
-            <button type="button" id="zoom-btn" class="btn-sm">Inspect</button>
-            <a id="save-png" class="btn-sm" href="results/hero_01_1024.png" download="pixtapestry.png">Save PNG ↓</a>
+            <button type="button" id="chart-btn" class="btn-sm" aria-pressed="false">
+              <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/>
+                <path d="M6.2 2.5v11M9.8 2.5v11M2.5 6.2h11M2.5 9.8h11"/>
+              </svg>
+              <span>Stitch Grid</span>
+            </button>
+            <button type="button" id="zoom-btn" class="btn-sm">
+              <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/>
+              </svg>
+              <span>Inspect</span>
+            </button>
+            <a id="save-png" class="btn-sm" href="results/hero_01_1024.png" download="pixtapestry.png">
+              <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8M5 7.5l3 3 3-3M3 13h10"/>
+              </svg>
+              <span>Save PNG</span>
+            </a>
           </div>
         </div>
 
@@ -164,7 +195,7 @@
           <div id="loading-veil" class="loading-veil" aria-live="polite">
             <div class="thread-bar" aria-hidden="true"></div>
             <strong id="loading-title">Weaving your tapestry…</strong>
-            <span id="loading-sub" style="font-size:13px;color:var(--muted)">Warming up the loom</span>
+            <span id="loading-sub" class="loading-sub">Warming up the loom</span>
           </div>
         </div>
 
@@ -178,7 +209,7 @@
         <div id="quilt-shelf" class="quilt-shelf" hidden>
           <div class="shelf-head">
             <span>Your woven shelf</span>
-            <button type="button" id="clear-shelf" class="btn-sm" style="height:24px;font-size:11px">Clear</button>
+            <button type="button" id="clear-shelf" class="btn-sm btn-xs">Clear</button>
           </div>
           <div id="shelf-grid" class="shelf-grid"></div>
         </div>
@@ -188,12 +219,29 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span>PixTapestry · crafted by SVX</span>
+      <span class="footer-brand">
+        <svg class="brand-mark" style="width:20px;height:20px;border-radius:4px" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span>PixTapestry · crafted by SVX</span>
+      </span>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="gallery.html">Archive</a>
         <a href="craft.html">Craft</a>
-        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">
+          <span>GitHub</span>
+          <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 10.5 11 5M6.5 5H11v4.5"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -201,9 +249,12 @@
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lb-head">
       <span id="lightbox-title">Tapestry</span>
-      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      <div class="lb-actions">
+        <a id="lightbox-remix" class="btn-sm" href="studio.html" hidden>Remix in Studio</a>
+        <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      </div>
     </div>
-    <img id="lightbox-img" class="lb-img" src="" alt="">
+    <img id="lightbox-img" class="lb-img" alt="">
   </dialog>
 
   <script src="shared.js" defer></script>

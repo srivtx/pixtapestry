@@ -8,12 +8,17 @@ window.PixShared = (() => {
   // never hit Vercel Hobby's serverless timeout or 4.5 MB payload limit.
   const apiUrl = (path) => `${MODAL_ENDPOINT}${path}`;
 
+  const MOON_ICON = `<svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 9.8A5.5 5.5 0 1 1 6.2 3a4.3 4.3 0 0 0 6.8 6.8Z"/></svg>`;
+  const SUN_ICON = `<svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.8v1.4M8 12.8v1.4M1.8 8h1.4M12.8 8h1.4M3.6 3.6l1 1M11.4 11.4l1 1M12.4 3.6l-1 1M4.6 11.4l-1 1"/></svg>`;
+
   // Theme toggle
   const themeBtn = document.getElementById("theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
   const syncTheme = () => {
-    if (!themeBtn) return;
     const isDark = document.documentElement.dataset.theme === "dark";
-    themeBtn.textContent = isDark ? "Linen" : "Ink";
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#0f100e" : "#f3efe6");
+    if (!themeBtn) return;
+    themeBtn.innerHTML = `${isDark ? SUN_ICON : MOON_ICON}<span>${isDark ? "Linen" : "Ink"}</span>`;
     themeBtn.setAttribute("aria-pressed", String(isDark));
   };
   if (themeBtn) {
@@ -22,6 +27,7 @@ window.PixShared = (() => {
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem("pixtapestry-theme", next); } catch (e) {}
       syncTheme();
+      window.dispatchEvent(new CustomEvent("pixtapestry-theme-change", { detail: { theme: next } }));
     });
     syncTheme();
   }
@@ -47,12 +53,21 @@ window.PixShared = (() => {
   const dialog = document.getElementById("lightbox");
   const lbImg = document.getElementById("lightbox-img");
   const lbTitle = document.getElementById("lightbox-title");
+  const lbRemix = document.getElementById("lightbox-remix");
 
-  function openLightbox(src, title, alt) {
+  function openLightbox(src, title, alt, remixPrompt) {
     if (!dialog || !lbImg) return;
     lbImg.src = src;
     lbImg.alt = alt || title || "Tapestry preview";
     if (lbTitle) lbTitle.textContent = title || "Tapestry";
+    if (lbRemix) {
+      if (remixPrompt) {
+        lbRemix.href = `studio.html?prompt=${encodeURIComponent(remixPrompt)}`;
+        lbRemix.hidden = false;
+      } else {
+        lbRemix.hidden = true;
+      }
+    }
     dialog.showModal();
   }
 
@@ -66,7 +81,7 @@ window.PixShared = (() => {
   }
 
   document.querySelectorAll("[data-full]").forEach((img) => {
-    img.addEventListener("click", () => openLightbox(img.dataset.full, img.dataset.caption, img.alt));
+    img.addEventListener("click", () => openLightbox(img.dataset.full, img.dataset.caption, img.alt, img.dataset.remix));
   });
 
   // Dominant thread palette extractor from any loaded image (returns 6 clean hex colors)
@@ -90,7 +105,6 @@ window.PixShared = (() => {
     const picked = [];
     for (const [key] of sorted) {
       const [r, g, b] = key.split(",").map(Number);
-      // Ensure visual separation between picked swatches
       const tooClose = picked.some(([pr, pg, pb]) => Math.hypot(r - pr, g - pg, b - pb) < 58);
       if (!tooClose) picked.push([r, g, b]);
       if (picked.length >= count) break;

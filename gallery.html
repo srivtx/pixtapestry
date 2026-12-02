@@ -48,7 +48,7 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span id="loom-status-text">Checking loom</span>
         </span>
-        <button type="button" id="theme-toggle" class="btn-sm">Ink</button>
+        <button type="button" id="theme-toggle" class="btn-sm" aria-label="Switch between linen and ink theme">Ink</button>
       </div>
     </div>
   </header>
@@ -60,12 +60,15 @@
       <p>Every square below was woven directly by our first Tapestry Loom. Click any piece to inspect the full-resolution stitches, or hit Remix to spin your own variation in the Studio.</p>
     </section>
 
-    <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter tapestries by theme">
-      <button type="button" class="pill-btn" data-cat="all" aria-pressed="true">All Pieces</button>
-      <button type="button" class="pill-btn" data-cat="creatures" aria-pressed="false">Creatures</button>
-      <button type="button" class="pill-btn" data-cat="botanicals" aria-pressed="false">Botanicals</button>
-      <button type="button" class="pill-btn" data-cat="scenes" aria-pressed="false">Sky &amp; Places</button>
-      <button type="button" class="pill-btn" data-cat="patterns" aria-pressed="false">Woven Patterns</button>
+    <div class="filter-row">
+      <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter tapestries by theme">
+        <button type="button" class="pill-btn" data-cat="all" aria-pressed="true">All Pieces</button>
+        <button type="button" class="pill-btn" data-cat="creatures" aria-pressed="false">Creatures</button>
+        <button type="button" class="pill-btn" data-cat="botanicals" aria-pressed="false">Botanicals</button>
+        <button type="button" class="pill-btn" data-cat="scenes" aria-pressed="false">Sky &amp; Places</button>
+        <button type="button" class="pill-btn" data-cat="patterns" aria-pressed="false">Woven Patterns</button>
+      </div>
+      <span id="filter-count" class="filter-count" aria-live="polite">16 pieces</span>
     </div>
 
     <section class="archive-grid" id="archive-grid" aria-label="Curated tapestry archive"></section>
@@ -73,12 +76,29 @@
 
   <footer class="site-footer">
     <div class="wrap footer-in">
-      <span>PixTapestry · crafted by SVX</span>
+      <span class="footer-brand">
+        <svg class="brand-mark" style="width:20px;height:20px;border-radius:4px" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="8" height="8" fill="#1f5f72"/>
+          <rect x="2" y="1" width="2" height="1" fill="#d84a24"/>
+          <rect x="1" y="2" width="3" height="2" fill="#d84a24"/>
+          <rect x="2" y="2" width="1" height="1" fill="#faf7f0"/>
+          <rect x="4" y="3" width="2" height="2" fill="#ee653d"/>
+          <rect x="5" y="5" width="2" height="1" fill="#faf7f0"/>
+          <rect x="1" y="6" width="2" height="1" fill="#3c7e4a"/>
+          <rect x="6" y="1" width="1" height="2" fill="#3c7e4a"/>
+        </svg>
+        <span>PixTapestry · crafted by SVX</span>
+      </span>
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="studio.html">Studio</a>
         <a href="craft.html">Craft</a>
-        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="https://github.com/srivtx/pixtapestry" target="_blank" rel="noreferrer">
+          <span>GitHub</span>
+          <svg class="ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5.5 10.5 11 5M6.5 5H11v4.5"/>
+          </svg>
+        </a>
       </div>
     </div>
   </footer>
@@ -86,9 +106,12 @@
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lb-head">
       <span id="lightbox-title">Tapestry</span>
-      <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      <div class="lb-actions">
+        <a id="lightbox-remix" class="btn-sm" href="studio.html" hidden>Remix in Studio</a>
+        <form method="dialog"><button type="submit" class="btn-sm">Close</button></form>
+      </div>
     </div>
-    <img id="lightbox-img" class="lb-img" src="" alt="">
+    <img id="lightbox-img" class="lb-img" alt="">
   </dialog>
 
   <script src="shared.js" defer></script>

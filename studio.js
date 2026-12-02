@@ -2,9 +2,34 @@
 (() => {
   const { apiUrl, openLightbox, extractPalette } = window.PixShared;
 
+  const LOOM_ICON_TAPESTRY = `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+    <rect width="12" height="12" fill="#1f5f72"/>
+    <rect x="0" y="3" width="12" height="3" fill="#d84a24"/>
+    <rect x="0" y="6" width="12" height="2" fill="#e2a325"/>
+    <rect x="0" y="8" width="12" height="4" fill="#3c7e4a"/>
+    <rect x="2" y="1" width="2" height="2" fill="#faf7f0"/>
+    <rect x="6" y="1" width="2" height="2" fill="#54a7c0"/>
+    <rect x="4" y="4" width="2" height="2" fill="#f59a7a"/>
+    <rect x="8" y="3" width="2" height="2" fill="#faf7f0"/>
+    <rect x="2" y="9" width="2" height="2" fill="#77c285"/>
+    <rect x="7" y="9" width="3" height="2" fill="#faf7f0"/>
+  </svg>`;
+
+  const LOOM_ICON_CANVAS = `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">
+    <rect width="12" height="12" fill="#f3efe6"/>
+    <rect x="1" y="1" width="10" height="10" fill="#faf7f0"/>
+    <rect x="3" y="3" width="2" height="2" fill="#d6cebe"/>
+    <rect x="7" y="3" width="2" height="2" fill="#d6cebe"/>
+    <rect x="5" y="5" width="2" height="2" fill="#b7ae9c"/>
+    <rect x="3" y="7" width="2" height="2" fill="#d6cebe"/>
+    <rect x="7" y="7" width="2" height="2" fill="#d6cebe"/>
+  </svg>`;
+
+  const CHECK_ICON = `<svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.3 5 8.8 9.5 3.5"/></svg>`;
+
   const FRIENDLY_NAMES = {
-    "pixtapestry-sdxl-v1": { title: "Tapestry Loom", desc: "Our signature woven pixel-art style" },
-    "sdxl-base-compare": { title: "Unstyled Canvas", desc: "Plain baseline for side-by-side comparison" },
+    "pixtapestry-sdxl-v1": { title: "Tapestry Loom", desc: "Our signature woven pixel-art style", icon: LOOM_ICON_TAPESTRY },
+    "sdxl-base-compare": { title: "Unstyled Canvas", desc: "Plain baseline for side-by-side comparison", icon: LOOM_ICON_CANVAS },
   };
 
   let models = [
@@ -20,12 +45,20 @@
     pickerEl.innerHTML = "";
     const servable = models.filter((m) => m.family === "sdxl-lora" || m.family === "sdxl-base");
     servable.forEach((m) => {
-      const nice = FRIENDLY_NAMES[m.id] || { title: m.name, desc: m.description };
+      const nice = FRIENDLY_NAMES[m.id] || {
+        title: m.name,
+        desc: m.description,
+        icon: m.family === "sdxl-base" ? LOOM_ICON_CANVAS : LOOM_ICON_TAPESTRY,
+      };
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "loom-opt";
       btn.setAttribute("aria-pressed", String(m.id === selectedId));
-      btn.innerHTML = `<strong>${nice.title}</strong><small>${nice.desc}</small>`;
+      btn.innerHTML = `
+        <span class="loom-opt-icon" aria-hidden="true">${nice.icon}</span>
+        <span class="loom-opt-copy"><strong>${nice.title}</strong><small>${nice.desc}</small></span>
+        <span class="loom-check" aria-hidden="true">${CHECK_ICON}</span>
+      `;
       btn.addEventListener("click", () => {
         selectedId = m.id;
         renderPicker();
@@ -132,7 +165,11 @@
           navigator.clipboard?.writeText(hex).catch(() => {});
           const span = chip.querySelector("span");
           span.textContent = "copied";
-          setTimeout(() => { span.textContent = hex; }, 900);
+          chip.classList.add("is-copied");
+          setTimeout(() => {
+            span.textContent = hex;
+            chip.classList.remove("is-copied");
+          }, 900);
         });
         paletteEl.appendChild(chip);
       });

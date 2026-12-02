@@ -2,6 +2,8 @@
 (() => {
   const { openLightbox } = window.PixShared;
 
+  const ARROW_SVG = `<svg class="ui-ico-sm arrow-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>`;
+
   const PIECES = [
     { img: "gallery/hero_01.webp", full: "results/hero_01_1024.png", title: "Koi Pond", cat: "creatures", prompt: "two orange and white koi fish swimming in blue pond with green lily pads" },
     { img: "gallery/hero_02.webp", full: "results/hero_02_1024.png", title: "Daisy Cat", cat: "creatures", prompt: "cute black cat surrounded by white daisy flowers on green background" },
@@ -23,11 +25,15 @@
 
   const gridEl = document.getElementById("archive-grid");
   const filterBar = document.getElementById("filter-bar");
+  const countEl = document.getElementById("filter-count");
   let activeCat = "all";
 
   function render() {
     gridEl.innerHTML = "";
     const shown = activeCat === "all" ? PIECES : PIECES.filter((p) => p.cat === activeCat);
+    if (countEl) {
+      countEl.textContent = `${shown.length} ${shown.length === 1 ? "piece" : "pieces"}`;
+    }
     shown.forEach((p, idx) => {
       const fig = document.createElement("figure");
       fig.className = "art-card";
@@ -41,13 +47,13 @@
       im.height = 384;
       if (idx < 4) im.fetchPriority = idx === 0 ? "high" : "auto";
       else im.loading = "lazy";
-      im.addEventListener("click", () => openLightbox(p.full, p.title, p.title));
+      im.addEventListener("click", () => openLightbox(p.full, p.title, p.title, p.prompt));
       box.appendChild(im);
 
       const meta = document.createElement("figcaption");
       meta.className = "art-meta";
       const remixHref = `studio.html?prompt=${encodeURIComponent(p.prompt)}`;
-      meta.innerHTML = `<strong>${p.title}</strong><a class="art-remix" href="${remixHref}">Remix →</a>`;
+      meta.innerHTML = `<strong>${p.title}</strong><a class="art-remix" href="${remixHref}"><span>Remix</span>${ARROW_SVG}</a>`;
 
       fig.append(box, meta);
       gridEl.appendChild(fig);

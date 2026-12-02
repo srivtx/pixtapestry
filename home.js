@@ -21,6 +21,7 @@
   const canvas = document.getElementById("mini-stitch-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  const activeNameEl = document.getElementById("swatch-active-name");
   const N = 12;
   const cell = canvas.width / N;
 
@@ -36,6 +37,7 @@
   ];
 
   let activeColor = THREADS[0].hex;
+  let hoverCell = null;
   const grid = Array.from({ length: N }, () => Array(N).fill(null));
 
   const BLOSSOM = [
@@ -89,13 +91,20 @@
         if (grid[r][c]) {
           ctx.fillStyle = grid[r][c];
           ctx.fillRect(x + 1, y + 1, cell - 2, cell - 2);
-          // Subtle woven highlight stitch
-          ctx.fillStyle = "rgba(255,255,255,0.16)";
+          ctx.fillStyle = "rgba(255,255,255,0.18)";
           ctx.fillRect(x + 2, y + 2, cell - 4, 3);
         }
-        ctx.strokeStyle = isDark ? "rgba(243,239,230,0.08)" : "rgba(27,24,20,0.09)";
+        ctx.strokeStyle = isDark ? "rgba(243,239,230,0.09)" : "rgba(27,24,20,0.09)";
         ctx.strokeRect(x + 0.5, y + 0.5, cell - 1, cell - 1);
       }
+    }
+
+    if (hoverCell) {
+      const { r, c } = hoverCell;
+      ctx.strokeStyle = isDark ? "rgba(243,239,230,0.65)" : "rgba(27,24,20,0.55)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(c * cell + 2, r * cell + 2, cell - 4, cell - 4);
+      ctx.lineWidth = 1;
     }
   }
 
@@ -111,27 +120,42 @@
     btn.style.background = t.hex || "repeating-conic-gradient(#d8d0c0 0% 25%, #faf7f0 0% 50%) 50% / 12px 12px";
     btn.addEventListener("click", () => {
       activeColor = t.hex;
+      if (activeNameEl) activeNameEl.textContent = t.name;
       paletteEl.querySelectorAll(".swatch-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
       btn.setAttribute("aria-pressed", "true");
     });
     paletteEl.appendChild(btn);
   });
 
-  let painting = false;
-  function paintAt(ev) {
+  function cellFromEvent(ev) {
     const rect = canvas.getBoundingClientRect();
     const x = ((ev.clientX - rect.left) / rect.width) * canvas.width;
     const y = ((ev.clientY - rect.top) / rect.height) * canvas.height;
     const c = Math.floor(x / cell);
     const r = Math.floor(y / cell);
-    if (r >= 0 && r < N && c >= 0 && c < N) {
-      grid[r][c] = activeColor;
-      render();
-    }
+    return r >= 0 && r < N && c >= 0 && c < N ? { r, c } : null;
+  }
+
+  let painting = false;
+  function paintAt(ev) {
+    const pos = cellFromEvent(ev);
+    if (!pos) return;
+    grid[pos.r][pos.c] = activeColor;
+    hoverCell = pos;
+    render();
   }
   canvas.addEventListener("pointerdown", (e) => { painting = true; canvas.setPointerCapture(e.pointerId); paintAt(e); });
-  canvas.addEventListener("pointermove", (e) => { if (painting) paintAt(e); });
+  canvas.addEventListener("pointermove", (e) => {
+    if (painting) paintAt(e);
+    else {
+      hoverCell = cellFromEvent(e);
+      render();
+    }
+  });
   canvas.addEventListener("pointerup", () => { painting = false; });
+  canvas.addEventListener("pointerleave", () => { hoverCell = null; render(); });
+
+  window.addEventListener("pixtapestry-theme-change", render);
 
   document.getElementById("stamp-blossom").addEventListener("click", () => stamp(BLOSSOM));
   document.getElementById("stamp-koi").addEventListener("click", () => stamp(KOI));
@@ -140,6 +164,8 @@
     render();
   });
   document.getElementById("save-swatch").addEventListener("click", () => {
+    hoverCell = null;
+    render();
     const link = document.createElement("a");
     link.download = "pixtapestry-swatch.png";
     link.href = canvas.toDataURL("image/png");
